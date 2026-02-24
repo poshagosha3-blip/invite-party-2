@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💐 Приглашение</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen { position: absolute; inset: 0; display: none; justify-content: center; align-items: center; flex-direction: column; padding: 20px; text-align: center; color: #fff; }
+.screen.active {
+  display: flex;
+  animation: fade 0.8s ease;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: white;
+  color: #ff5f6d;
+  transition: transform 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* сердечки */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 18px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+/* Галерея фото по центру, уменьшаем размер */
+.gallery {
+  display: flex;             /* горизонтальное размещение */
+  flex-wrap: wrap;           /* чтобы переносилось на новые строки */
+  justify-content: center;   /* центрируем по горизонтали */
+  gap: 10px;                 /* расстояние между фото */
+  margin-top: 20px;
+}
+
+.gallery img {
+  max-width: 25%;           /* уменьшаем фото, максимум половина ширины экрана */
+  height: auto;             /* сохраняем пропорции */
+  border-radius: 15px;      /* скруглённые края */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* тень для красоты */
+  display: block;           /* чтобы margin auto работал, если нужно */
+}
+.soz{justify-content: center;}
+</style>
+</head>
+
+<body>
+
+<!-- Экран 1 -->
+<div class="screen active" id="s1">
+  <h1>7 Наурыз боссыз ба? 🌸</h1>
+  <div class="buttons">
+    <button onclick="next()">Иә</button>
+    <button onclick="next()">Әрине 😌</button>
+  </div>
+</div>
+
+<!-- Экран 2 -->
+<div class="screen" id="s2">
+  <div class="card">
+    <h1>Құттықтау 💐</h1>
+    <h2>"Құрметті ВТ-11 және ВТ-13 тобының арулары! 🌸✨"</h2>
+    <p class = "soz">
+      Сіздерді көктемнің ең көркем<br> мерекесі – 8 наурыз <br> Халықаралық әйелдер күнімен<br> шын жүректен құттықтаймыз! 💐💖<br>
+Осы ерекше күнге орай, сіздер<br> үшін мерекелік кеш ұйымдастырып жатырмыз. 🏠🎶🎤
+    </p>
+    <button onclick="next()">Келесі ➜</button>
+  </div>
+</div>
+
+<!-- Экран 3 -->
+<div class="screen" id="s3">
+  <div class="card">
+    <h1>Біз сіздерді ✨</h1>
+    <p>
+      📅 10 Наурыз<br>
+      ⏰ 12:00<br>
+      📍 Көкорал 10
+    </p>
+    <p><b>шақырамыз ❤️</b></p>
+    <button onclick="next()">Келесі ➜</button>
+  </div>
+</div>
+
+<!-- Экран 4 -->
+<div class="screen" id="s4">
+  <h1>Бұл кеш сіздерге ✨</h1>
+
+  <div class="gallery">
+    <img src="img/house1.png">
+    
+  </div>
+
+  <p justify-content: center; style="margin-top:15px;">
+     керемет көңіл-күй,<br> жылы лебіздер мен ұмытылмас сәттер сыйлайды!<br>  💫 
+  </p>
+
+  <button onclick="next()">Келесі ➜</button>
+</div>
+
+<!-- Экран 5 -->
+<div class="screen" id="s5">
+  <div class="card">
+    <h1>Сіздерден – көңіл 😄</h1>
+    <p>
+      Бізден – мереке 🎉<br><br>
+
+      👗 Дресс-код:<br>
+       көркем, ыңғайлы, көктемгі 🌸<<br>
+      (бастысы — көңіл көтеруге ыңғайлы 😉)
+      <br><br>
+
+      Бізбен бірге мерекені атап өтуге асығыңыз! ❤️
+    </p>
+
+    <p style="margin-top:15px;">
+      <b>Сіздердің сүйікті жігіттеріңіз</b><br>
+      <b>ВТиПО-11 и ВТиПО-13 😎</b>
+    </p>
+
+    <button onclick="finish()">Күтеміз 💖</button>
+  </div>
+</div>
+
+<audio id="music" src="img/music.mp3"></audio>
+
+<script>
+let current = 1;
+const music = document.getElementById("music");
+
+function next() {
+  document.getElementById("s" + current).classList.remove("active");
+  current++;
+  document.getElementById("s" + current).classList.add("active");
+
+  if (current === 2) {
+    music.volume = 0.3;
+    music.play();
+  }
+}
+
+function finish() {
+  alert("Кездескенше! 💐 Асыға күтеміз ❤️");
+}
+
+// сердечки
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 12 + Math.random()*20 + "px";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
